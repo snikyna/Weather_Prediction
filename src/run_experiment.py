@@ -76,14 +76,22 @@ def observed_target(temperature: pd.Series, issue: pd.Timestamp) -> float:
 
 
 def causal_window(temperature: pd.Series, issue: pd.Timestamp, median: float) -> np.ndarray:
-    start = issue - pd.Timedelta(hours=167)
-    window = temperature.loc[start:issue].astype(float)
-    expected = pd.date_range(start, issue, freq="h", tz="UTC")
-    if not window.index.equals(expected) or len(window) != 168:
+    first_value = temperature.index[0]
+    end_position = int((issue.value - first_value.value) // 3_600_000_000_000)
+    if (
+        end_position < 167
+        or end_position >= len(temperature)
+        or temperature.index[end_position] != issue
+    ):
+        raise ValueError(f"Expected a complete 168-hour timeline ending at {issue}")
+    values = temperature.to_numpy(dtype=float)[end_position - 167:end_position + 1].copy()
+    if len(values) != 168:
         raise ValueError(f"Expected a complete 168-hour timeline ending at {issue}")
     # Interpolation sees only values in this historical window, never after the issue time.
-    values = window.interpolate(method="time", limit_direction="both").to_numpy(dtype=float)
-    return np.where(np.isfinite(values), values, median)
+    observed = np.flatnonzero(np.isfinite(values))
+    if not len(observed):
+        return np.full(168, median, dtype=float)
+    return np.interp(np.arange(168), observed, values[observed])
 
 
 def issue_values(temperature: pd.Series, issues: pd.DatetimeIndex) -> np.ndarray:
@@ -94,7 +102,8 @@ def issue_values(temperature: pd.Series, issues: pd.DatetimeIndex) -> np.ndarray
 
 
 def y_values(temperature: pd.Series, issues: pd.DatetimeIndex) -> np.ndarray:
-    values = np.asarray([observed_target(temperature, issue) for issue in issues], dtype=float)
+    target_times = issues + pd.Timedelta(hours=24)
+    values = temperature.reindex(target_times).to_numpy(dtype=float)
     if not np.isfinite(values).all():
         raise ValueError("Eligible target times must have observed temperatures")
     return values
@@ -119,13 +128,18 @@ def calendar_day_phase(timestamp: pd.Timestamp) -> float:
 
 
 def climatology_fit(temperature: pd.Series, train_issues: pd.DatetimeIndex) -> dict:
-    targets = []
-    for issue in train_issues:
-        target_time = issue + pd.Timedelta(hours=24)
-        value = temperature.loc[target_time]
-        if np.isfinite(value):
-            targets.append((target_time.hour, canonical_day_of_year(target_time), float(value)))
-    frame = pd.DataFrame(targets, columns=["hour", "day", "value"])
+    target_times = train_issues + pd.Timedelta(hours=24)
+    values = temperature.reindex(target_times).to_numpy(dtype=float)
+    day_keys = target_times.dayofyear.to_numpy()
+    leap_after_february = target_times.is_leap_year & (target_times.month > 2)
+    day_keys = day_keys - leap_after_february.astype(int)
+    day_keys[(target_times.month == 2) & (target_times.day == 29)] = 366
+    frame = pd.DataFrame({
+        "hour": target_times.hour,
+        "day": day_keys,
+        "value": values,
+    })
+    frame = frame[np.isfinite(frame["value"])]
     grouped = frame.groupby(["hour", "day"])["value"].mean()
     return {"groups": grouped, "mean": float(frame["value"].mean())}
 

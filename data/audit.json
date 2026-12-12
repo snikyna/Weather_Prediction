@@ -1,0 +1,1314 @@
+{
+  "audit_scope": {
+    "inclusive_start": "2000-01-01T00:00:00+00:00",
+    "inclusive_end": "2025-12-31T23:59:00+00:00",
+    "timezone": "UTC",
+    "timestamp_shift_applied": false,
+    "shift_evidence": "Scoped data are from 2000 onward: TU metadata says UTC since 1995-02-01; TF metadata says UTC."
+  },
+  "station_metadata": {
+    "station_id": "00433",
+    "name": "Berlin-Tempelhof",
+    "from": "19510101",
+    "to": "20261211",
+    "elevation_m": 48.0,
+    "latitude": 52.4676,
+    "longitude": 13.402,
+    "geography_periods": [
+      {
+        "station_id": "433",
+        "elevation_m": 47.0,
+        "latitude": 52.4641,
+        "longitude": 13.4003,
+        "from": "19180401",
+        "to": "19351231",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 48.0,
+        "latitude": 52.4776,
+        "longitude": 13.4035,
+        "from": "19360101",
+        "to": "19470630",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 48.2,
+        "latitude": 52.4811,
+        "longitude": 13.3872,
+        "from": "19470701",
+        "to": "19510228",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 48.0,
+        "latitude": 52.483,
+        "longitude": 13.3914,
+        "from": "19510301",
+        "to": "19570430",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 51.0,
+        "latitude": 52.4719,
+        "longitude": 13.4191,
+        "from": "19570501",
+        "to": "19700909",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 47.72,
+        "latitude": 52.4675,
+        "longitude": 13.4021,
+        "from": "19700910",
+        "to": "20220912",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 47.74,
+        "latitude": 52.4676,
+        "longitude": 13.402,
+        "from": "20220913",
+        "to": "20250922",
+        "name": "Berlin-Tempelhof"
+      },
+      {
+        "station_id": "433",
+        "elevation_m": 47.74,
+        "latitude": 52.4676,
+        "longitude": 13.402,
+        "from": "20250923",
+        "to": null,
+        "name": "Berlin-Tempelhof"
+      }
+    ],
+    "temperature_parameter_metadata": [
+      {
+        "station_id": "433",
+        "from": "19510101",
+        "to": "19950131",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_TU",
+        "description": "relative Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) aus analogen Registrierungen (Thermohygrograph)",
+        "timezone_note": "Stundenwerte in MEZ"
+      },
+      {
+        "station_id": "433",
+        "from": "19950201",
+        "to": "20010401",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_TU",
+        "description": "relative Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) von automatischen Stationen der 1. Generation (MIRIAM/AFMS2, ESAU-Daten)",
+        "timezone_note": "Stundenwerte in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_TU",
+        "description": "relative Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) generiert aus SYNOP-Meldungen (nach dem 01.04.2001)",
+        "timezone_note": "Stundenwerte in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19510101",
+        "to": "19950131",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_TU",
+        "description": "Lufttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) aus analogen Registrierungen (Thermohygrograph)",
+        "timezone_note": "Stundenwerte in MEZ"
+      },
+      {
+        "station_id": "433",
+        "from": "19950201",
+        "to": "20010401",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_TU",
+        "description": "Lufttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) von automatischen Stationen der 1. Generation (MIRIAM/AFMS2, ESAU-Daten)",
+        "timezone_note": "Stundenwerte in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_TU",
+        "description": "Lufttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten der Temperatur und relativen Feuchte (Stundenwerte) generiert aus SYNOP-Meldungen (nach dem 01.04.2001)",
+        "timezone_note": "Stundenwerte in UTC"
+      }
+    ],
+    "humidity_parameter_metadata": [
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "ABSF_STD",
+        "description": "berechnete Stundenwerte der absoluten Feuchte",
+        "raw_unit": "g/m³",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "ABSF_STD",
+        "description": "berechnete Stundenwerte der absoluten Feuchte",
+        "raw_unit": "g/m³",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "ABSF_STD",
+        "description": "berechnete Stundenwerte der absoluten Feuchte",
+        "raw_unit": "g/m³",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "ABSF_STD",
+        "description": "berechnete Stundenwerte der absoluten Feuchte",
+        "raw_unit": "g/m³",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "P_STD",
+        "description": "Stundenwerte Luftdruck",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "P_STD",
+        "description": "Stundenwerte Luftdruck",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "P_STD",
+        "description": "Stundenwerte Luftdruck",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "P_STD",
+        "description": "Stundenwerte Luftdruck",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_STD",
+        "description": "Stundenwerte der Relativen Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_STD",
+        "description": "Stundenwerte der Relativen Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_STD",
+        "description": "Stundenwerte der Relativen Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "RF_STD",
+        "description": "Stundenwerte der Relativen Feuchte",
+        "raw_unit": "%",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TD_STD",
+        "description": "Taupunkttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TD_STD",
+        "description": "Taupunkttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TD_STD",
+        "description": "Taupunkttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TD_STD",
+        "description": "Taupunkttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TF_STD",
+        "description": "berechnete Stundenwerte der Feuchttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TF_STD",
+        "description": "berechnete Stundenwerte der Feuchttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TF_STD",
+        "description": "berechnete Stundenwerte der Feuchttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TF_STD",
+        "description": "berechnete Stundenwerte der Feuchttemperatur",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_STD",
+        "description": "Lufttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_STD",
+        "description": "Lufttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_STD",
+        "description": "Lufttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "TT_STD",
+        "description": "Lufttemperatur in 2m Hoehe",
+        "raw_unit": "°C",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19490101",
+        "to": "19541231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "VP_STD",
+        "description": "berechnete Stundenwerte des Dampfdruckes",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 bis 1954)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19550101",
+        "to": "19801231",
+        "name": "Berlin-Tempelhof",
+        "parameter": "VP_STD",
+        "description": "berechnete Stundenwerte des Dampfdruckes",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 11 1954-1980)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "19810101",
+        "to": "20010331",
+        "name": "Berlin-Tempelhof",
+        "parameter": "VP_STD",
+        "description": "berechnete Stundenwerte des Dampfdruckes",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001)",
+        "timezone_note": "in UTC"
+      },
+      {
+        "station_id": "433",
+        "from": "20010401",
+        "to": "20260418",
+        "name": "Berlin-Tempelhof",
+        "parameter": "VP_STD",
+        "description": "berechnete Stundenwerte des Dampfdruckes",
+        "raw_unit": "hpa",
+        "data_source": "Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen)",
+        "timezone_note": "in UTC"
+      }
+    ]
+  },
+  "sources": {
+    "temperature": {
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_00433_19510101_20251231_hist.zip",
+      "station_metadata_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/TU_Stundenwerte_Beschreibung_Stationen.txt",
+      "archive": "stundenwerte_TU_00433_19510101_20251231_hist.zip",
+      "sha256": "ee67c7cf45b820ff3c28ac579fc3d3ce790ca41468709a45bd30ad8717de1267",
+      "rows_read_in_archive": 568879,
+      "station_counts_in_archive": {
+        "433": 568879
+      },
+      "product_name": "produkt_tu_stunde_19510101_20251231_00433.txt",
+      "scope_rows": 227769,
+      "scope_duplicate_timestamp_groups": 0,
+      "scope_duplicate_rows_in_source": 0,
+      "first_scoped_timestamp": "2000-01-01T00:00:00+00:00",
+      "last_scoped_timestamp": "2025-12-31T23:00:00+00:00",
+      "missing_value_rows_in_scope": 306,
+      "expected_hourly_slots": 227928,
+      "present_timestamp_slots": 227769,
+      "missing_utc_hourly_slots": 159,
+      "valid_value_rows": 227463,
+      "quality_distribution": {
+        "1": 24,
+        "10": 48166,
+        "3": 179579
+      },
+      "quality_semantics": {
+        "column": "QN_9",
+        "semantics": "No code-value semantics were found in the downloaded DWD parameter metadata or zip product text."
+      },
+      "coverage_by_year": {
+        "2000": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2001": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2002": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2003": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2004": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2005": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2006": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2007": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8759,
+          "timestamp_slots_missing": 1,
+          "valid_value_rows": 8759,
+          "timestamp_coverage_fraction": 0.999886,
+          "valid_value_coverage_fraction": 0.999886
+        },
+        "2008": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8778,
+          "timestamp_slots_missing": 6,
+          "valid_value_rows": 8778,
+          "timestamp_coverage_fraction": 0.999317,
+          "valid_value_coverage_fraction": 0.999317
+        },
+        "2009": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8759,
+          "timestamp_slots_missing": 1,
+          "valid_value_rows": 8759,
+          "timestamp_coverage_fraction": 0.999886,
+          "valid_value_coverage_fraction": 0.999886
+        },
+        "2010": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8739,
+          "timestamp_slots_missing": 21,
+          "valid_value_rows": 8739,
+          "timestamp_coverage_fraction": 0.997603,
+          "valid_value_coverage_fraction": 0.997603
+        },
+        "2011": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2012": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2013": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8698,
+          "timestamp_slots_missing": 62,
+          "valid_value_rows": 8698,
+          "timestamp_coverage_fraction": 0.992922,
+          "valid_value_coverage_fraction": 0.992922
+        },
+        "2014": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2015": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8692,
+          "timestamp_slots_missing": 68,
+          "valid_value_rows": 8692,
+          "timestamp_coverage_fraction": 0.992237,
+          "valid_value_coverage_fraction": 0.992237
+        },
+        "2016": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2017": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2018": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8626,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.984703
+        },
+        "2019": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8724,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.99589
+        },
+        "2020": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2021": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2022": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8634,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.985616
+        },
+        "2023": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8755,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.999429
+        },
+        "2024": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8780,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.999545
+        },
+        "2025": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8759,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 0.999886
+        }
+      },
+      "outlier_findings": {
+        "count": 224,
+        "minimum": -19.2,
+        "maximum": 38.1
+      }
+    },
+    "humidity": {
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/moisture/historical/stundenwerte_TF_00433_19490101_20251231_hist.zip",
+      "station_metadata_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/moisture/historical/TF_Stundenwerte_Beschreibung_Stationen.txt",
+      "archive": "stundenwerte_TF_00433_19490101_20251231_hist.zip",
+      "sha256": "04143fb08a06a6f3e504e2a362c8dc7a0571ff814eaa40f87cd3bdf5e6f0cc2f",
+      "rows_read_in_archive": 486026,
+      "station_counts_in_archive": {
+        "433": 486026
+      },
+      "product_name": "produkt_tf_stunde_19490101_20251231_00433.txt",
+      "scope_rows": 227226,
+      "scope_duplicate_timestamp_groups": 0,
+      "scope_duplicate_rows_in_source": 0,
+      "first_scoped_timestamp": "2000-01-01T00:00:00+00:00",
+      "last_scoped_timestamp": "2025-12-31T23:00:00+00:00",
+      "missing_value_rows_in_scope": 0,
+      "expected_hourly_slots": 227928,
+      "present_timestamp_slots": 227226,
+      "missing_utc_hourly_slots": 702,
+      "valid_value_rows": 227226,
+      "quality_distribution": {
+        "3": 227226
+      },
+      "quality_semantics": {
+        "column": "QN_8",
+        "semantics": "No code-value semantics were found in the downloaded DWD parameter metadata or zip product text."
+      },
+      "coverage_by_year": {
+        "2000": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8783,
+          "timestamp_slots_missing": 1,
+          "valid_value_rows": 8783,
+          "timestamp_coverage_fraction": 0.999886,
+          "valid_value_coverage_fraction": 0.999886
+        },
+        "2001": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8757,
+          "timestamp_slots_missing": 3,
+          "valid_value_rows": 8757,
+          "timestamp_coverage_fraction": 0.999658,
+          "valid_value_coverage_fraction": 0.999658
+        },
+        "2002": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8755,
+          "timestamp_slots_missing": 5,
+          "valid_value_rows": 8755,
+          "timestamp_coverage_fraction": 0.999429,
+          "valid_value_coverage_fraction": 0.999429
+        },
+        "2003": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2004": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2005": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2006": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2007": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8759,
+          "timestamp_slots_missing": 1,
+          "valid_value_rows": 8759,
+          "timestamp_coverage_fraction": 0.999886,
+          "valid_value_coverage_fraction": 0.999886
+        },
+        "2008": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8778,
+          "timestamp_slots_missing": 6,
+          "valid_value_rows": 8778,
+          "timestamp_coverage_fraction": 0.999317,
+          "valid_value_coverage_fraction": 0.999317
+        },
+        "2009": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8759,
+          "timestamp_slots_missing": 1,
+          "valid_value_rows": 8759,
+          "timestamp_coverage_fraction": 0.999886,
+          "valid_value_coverage_fraction": 0.999886
+        },
+        "2010": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8739,
+          "timestamp_slots_missing": 21,
+          "valid_value_rows": 8739,
+          "timestamp_coverage_fraction": 0.997603,
+          "valid_value_coverage_fraction": 0.997603
+        },
+        "2011": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2012": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2013": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8696,
+          "timestamp_slots_missing": 64,
+          "valid_value_rows": 8696,
+          "timestamp_coverage_fraction": 0.992694,
+          "valid_value_coverage_fraction": 0.992694
+        },
+        "2014": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2015": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8690,
+          "timestamp_slots_missing": 70,
+          "valid_value_rows": 8690,
+          "timestamp_coverage_fraction": 0.992009,
+          "valid_value_coverage_fraction": 0.992009
+        },
+        "2016": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2017": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2018": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8626,
+          "timestamp_slots_missing": 134,
+          "valid_value_rows": 8626,
+          "timestamp_coverage_fraction": 0.984703,
+          "valid_value_coverage_fraction": 0.984703
+        },
+        "2019": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8724,
+          "timestamp_slots_missing": 36,
+          "valid_value_rows": 8724,
+          "timestamp_coverage_fraction": 0.99589,
+          "valid_value_coverage_fraction": 0.99589
+        },
+        "2020": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8784,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8784,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2021": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8760,
+          "timestamp_slots_missing": 0,
+          "valid_value_rows": 8760,
+          "timestamp_coverage_fraction": 1.0,
+          "valid_value_coverage_fraction": 1.0
+        },
+        "2022": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8633,
+          "timestamp_slots_missing": 127,
+          "valid_value_rows": 8633,
+          "timestamp_coverage_fraction": 0.985502,
+          "valid_value_coverage_fraction": 0.985502
+        },
+        "2023": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8751,
+          "timestamp_slots_missing": 9,
+          "valid_value_rows": 8751,
+          "timestamp_coverage_fraction": 0.998973,
+          "valid_value_coverage_fraction": 0.998973
+        },
+        "2024": {
+          "expected_hourly_slots": 8784,
+          "timestamp_slots_present": 8562,
+          "timestamp_slots_missing": 222,
+          "valid_value_rows": 8562,
+          "timestamp_coverage_fraction": 0.974727,
+          "valid_value_coverage_fraction": 0.974727
+        },
+        "2025": {
+          "expected_hourly_slots": 8760,
+          "timestamp_slots_present": 8758,
+          "timestamp_slots_missing": 2,
+          "valid_value_rows": 8758,
+          "timestamp_coverage_fraction": 0.999772,
+          "valid_value_coverage_fraction": 0.999772
+        }
+      },
+      "outlier_findings": {
+        "count": 0,
+        "minimum": 11.1,
+        "maximum": 100.0
+      }
+    }
+  },
+  "raw_sha256": {
+    "TF_Stundenwerte_Beschreibung_Stationen.txt": "f5811755655b30f7d9e80ef7817c8d17f5ea14961439d557898a6adf03620093",
+    "TU_Stundenwerte_Beschreibung_Stationen.txt": "c41b9a4ef05ce5ef7cce0c3d3565e092a934f7bbede397c34a7adc488e4074cc",
+    "stundenwerte_TF_00433_19490101_20251231_hist.zip": "04143fb08a06a6f3e504e2a362c8dc7a0571ff814eaa40f87cd3bdf5e6f0cc2f",
+    "stundenwerte_TU_00433_19510101_20251231_hist.zip": "ee67c7cf45b820ff3c28ac579fc3d3ce790ca41468709a45bd30ad8717de1267"
+  },
+  "temperature_missing_ranges": [
+    {
+      "parameter": "TT_TU",
+      "start": "2007-02-19T11:00:00+00:00",
+      "end": "2007-02-19T11:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2008-11-01T19:00:00+00:00",
+      "end": "2008-11-01T19:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2008-11-20T09:00:00+00:00",
+      "end": "2008-11-20T13:00:00+00:00",
+      "count": 5
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2009-01-19T08:00:00+00:00",
+      "end": "2009-01-19T08:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2010-03-30T10:00:00+00:00",
+      "end": "2010-03-31T06:00:00+00:00",
+      "count": 21
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2013-05-11T02:00:00+00:00",
+      "end": "2013-05-13T15:00:00+00:00",
+      "count": 62
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2015-06-15T08:00:00+00:00",
+      "end": "2015-06-16T08:00:00+00:00",
+      "count": 25
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2015-10-27T13:00:00+00:00",
+      "end": "2015-10-29T07:00:00+00:00",
+      "count": 43
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2018-06-04T16:00:00+00:00",
+      "end": "2018-06-04T22:00:00+00:00",
+      "count": 7
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2018-06-05T09:00:00+00:00",
+      "end": "2018-06-06T00:00:00+00:00",
+      "count": 16
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2018-06-06T04:00:00+00:00",
+      "end": "2018-06-06T07:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2018-06-06T12:00:00+00:00",
+      "end": "2018-06-07T00:00:00+00:00",
+      "count": 13
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2018-06-08T12:00:00+00:00",
+      "end": "2018-06-12T09:00:00+00:00",
+      "count": 94
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2019-09-07T17:00:00+00:00",
+      "end": "2019-09-09T04:00:00+00:00",
+      "count": 36
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2022-08-29T08:00:00+00:00",
+      "end": "2022-09-02T06:00:00+00:00",
+      "count": 95
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2022-09-12T08:00:00+00:00",
+      "end": "2022-09-13T12:00:00+00:00",
+      "count": 29
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2022-09-14T10:00:00+00:00",
+      "end": "2022-09-14T11:00:00+00:00",
+      "count": 2
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2023-04-03T06:00:00+00:00",
+      "end": "2023-04-03T09:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2023-04-03T11:00:00+00:00",
+      "end": "2023-04-03T11:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2024-04-23T07:00:00+00:00",
+      "end": "2024-04-23T10:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "TT_TU",
+      "start": "2025-07-09T09:00:00+00:00",
+      "end": "2025-07-09T09:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2000-09-01T01:00:00+00:00",
+      "end": "2000-09-01T01:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2007-02-19T11:00:00+00:00",
+      "end": "2007-02-19T11:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2008-11-01T19:00:00+00:00",
+      "end": "2008-11-01T19:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2008-11-20T09:00:00+00:00",
+      "end": "2008-11-20T13:00:00+00:00",
+      "count": 5
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2009-01-19T08:00:00+00:00",
+      "end": "2009-01-19T08:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2010-03-30T10:00:00+00:00",
+      "end": "2010-03-31T06:00:00+00:00",
+      "count": 21
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2012-07-05T08:00:00+00:00",
+      "end": "2012-07-06T05:00:00+00:00",
+      "count": 22
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2013-05-11T02:00:00+00:00",
+      "end": "2013-05-13T15:00:00+00:00",
+      "count": 62
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2014-03-14T08:00:00+00:00",
+      "end": "2014-03-17T10:00:00+00:00",
+      "count": 75
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2015-06-15T08:00:00+00:00",
+      "end": "2015-06-16T08:00:00+00:00",
+      "count": 25
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2015-10-27T13:00:00+00:00",
+      "end": "2015-10-29T07:00:00+00:00",
+      "count": 43
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-04T12:00:00+00:00",
+      "end": "2018-06-04T23:00:00+00:00",
+      "count": 12
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-05T09:00:00+00:00",
+      "end": "2018-06-06T07:00:00+00:00",
+      "count": 23
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-06T12:00:00+00:00",
+      "end": "2018-06-07T01:00:00+00:00",
+      "count": 14
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-07T05:00:00+00:00",
+      "end": "2018-06-07T08:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-07T17:00:00+00:00",
+      "end": "2018-06-07T20:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-08T06:00:00+00:00",
+      "end": "2018-06-08T07:00:00+00:00",
+      "count": 2
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2018-06-08T09:00:00+00:00",
+      "end": "2018-06-12T09:00:00+00:00",
+      "count": 97
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2019-05-20T17:00:00+00:00",
+      "end": "2019-05-28T08:00:00+00:00",
+      "count": 184
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2019-06-12T17:00:00+00:00",
+      "end": "2019-06-13T11:00:00+00:00",
+      "count": 19
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2019-09-07T17:00:00+00:00",
+      "end": "2019-09-09T04:00:00+00:00",
+      "count": 36
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2022-08-29T08:00:00+00:00",
+      "end": "2022-09-02T06:00:00+00:00",
+      "count": 95
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2022-09-12T08:00:00+00:00",
+      "end": "2022-09-14T13:00:00+00:00",
+      "count": 54
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2023-04-03T06:00:00+00:00",
+      "end": "2023-04-03T09:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2023-04-03T11:00:00+00:00",
+      "end": "2023-04-03T11:00:00+00:00",
+      "count": 1
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2023-07-04T11:00:00+00:00",
+      "end": "2023-07-04T12:00:00+00:00",
+      "count": 2
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2024-04-23T07:00:00+00:00",
+      "end": "2024-04-23T10:00:00+00:00",
+      "count": 4
+    },
+    {
+      "parameter": "RF_TU",
+      "start": "2025-07-09T09:00:00+00:00",
+      "end": "2025-07-09T09:00:00+00:00",
+      "count": 1
+    }
+  ],
+  "station_change_evidence": [
+    "Multiple geocoded station-period records overlap 2000–2025: 19700910–20220912 elevation 47.72 m, 52.4675/13.4021; 20220913–20250922 elevation 47.74 m, 52.4676/13.402; 20250923–open elevation 47.74 m, 52.4676/13.402",
+    "TU parameter RF_TU: 19950201–20010401, Daten der Temperatur und relativen Feuchte (Stundenwerte) von automatischen Stationen der 1. Generation (MIRIAM/AFMS2, ESAU-Daten); timezone note: Stundenwerte in UTC",
+    "TU parameter RF_TU: 20010401–20260418, Daten der Temperatur und relativen Feuchte (Stundenwerte) generiert aus SYNOP-Meldungen (nach dem 01.04.2001); timezone note: Stundenwerte in UTC",
+    "TU parameter TT_TU: 19950201–20010401, Daten der Temperatur und relativen Feuchte (Stundenwerte) von automatischen Stationen der 1. Generation (MIRIAM/AFMS2, ESAU-Daten); timezone note: Stundenwerte in UTC",
+    "TU parameter TT_TU: 20010401–20260418, Daten der Temperatur und relativen Feuchte (Stundenwerte) generiert aus SYNOP-Meldungen (nach dem 01.04.2001); timezone note: Stundenwerte in UTC",
+    "TF parameter RF_STD: 19810101–20010331, Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001); timezone note: in UTC",
+    "TF parameter RF_STD: 20010401–20260418, Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen); timezone note: in UTC",
+    "TF parameter TT_STD: 19810101–20010331, Daten aus SYNOP-Meldungen (FM 12 1981-31.03.2001); timezone note: in UTC",
+    "TF parameter TT_STD: 20010401–20260418, Daten aus SYNOP-Meldungen (FM 12 ab 01.04.2001 mit neuen nationalen Schlüsselgruppen); timezone note: in UTC"
+  ],
+  "merge_coverage": {
+    "output_file": "/Applications/study/Weather_Prediction/data/weather_hourly_00433_2000-01-01_2025-12-31.csv",
+    "expected_hourly_slots": 227928,
+    "timestamps_with_both_products": 227226,
+    "timestamps_temperature_only": 543,
+    "timestamps_humidity_only": 0,
+    "timestamps_missing_from_both": 159,
+    "timestamps_with_either_product": 227769,
+    "fraction_with_both": 0.99692
+  },
+  "outlier_policy": {
+    "temperature": "No values removed; exploratory Tukey fences at 1.5 * IQR of scoped TT_TU values.",
+    "humidity": "No values removed; report relative-humidity values outside 0–100 percent.",
+    "quality_flags": "No quality semantics inferred or applied."
+  },
+  "thesis_assessment": {
+    "status": "coverage_supports_but_quality_usability_pending",
+    "coverage_fraction_with_both": 0.99692,
+    "duplicate_timestamp_count": {
+      "temperature": 0,
+      "humidity": 0
+    },
+    "large_gap_evidence": "No station-wide gap is established by the audit: only isolated or bounded documented temperature gaps and small missing-slot counts.",
+    "station_change_evidence": "Coordinates/elevation change slightly across the 2000–2025 period; metadata records a 2022 coordinate/elevation period and a 2025 coordinate/elevation period.",
+    "quality_evidence": "Units and quality columns are explicit; code-value semantics are not supplied in the downloaded parameter metadata, so no interpretation or filtering is asserted."
+  },
+  "candidate_splits_hypothesis": {
+    "train": [
+      "2000-01-01 00:00 UTC",
+      "2021-12-31 23:59 UTC"
+    ],
+    "validation": [
+      "2022-01-01 00:00 UTC",
+      "2023-12-31 23:59 UTC"
+    ],
+    "test": [
+      "2024-01-01 00:00 UTC",
+      "2025-12-31 23:59 UTC"
+    ],
+    "status": "hypothesis; retain until coverage audit passes"
+  }
+}

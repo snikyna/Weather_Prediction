@@ -1,0 +1,76 @@
+{
+  "timezone": "UTC",
+  "input_rows": 227769,
+  "timeline_start": "2000-01-01T00:00:00+00:00",
+  "timeline_end": "2025-12-31T23:00:00+00:00",
+  "offset_hours": 24,
+  "window_hours": 168,
+  "inclusive_window_length": true,
+  "duplicate_timestamps_resolved_by_temperature_mean": 0,
+  "missing_input_policy": "allowed and retained; never silently excluded",
+  "missing_target_policy": "missing targets exclude the example",
+  "training_only_imputation_plan": {
+    "fit_in": "training split only",
+    "procedure": "Interpolate missing temperatures only within each causal 168-hour window, then fill any remaining window values with the observed-training-temperature median; fit/freeze the median using 2000-2021 training targets only",
+    "validation_and_test_medians": "must not be fitted or updated",
+    "implemented_in_this_phase": false
+  },
+  "splits": {
+    "train": {
+      "issue_start": "2000-01-01T00:00:00+00:00",
+      "issue_end": "2021-12-31T23:00:00+00:00",
+      "eligible_issue_times": 192344,
+      "excluded_target_missing": 329,
+      "excluded_target_out_of_split": 24,
+      "excluded_window_out_of_bounds": 167,
+      "excluded_window_missing_values": 0,
+      "missing_values_inside_eligible_windows": 47726,
+      "target_observed": true,
+      "target_within_split": true
+    },
+    "validation": {
+      "issue_start": "2022-01-01T00:00:00+00:00",
+      "issue_end": "2023-12-31T23:00:00+00:00",
+      "eligible_issue_times": 17365,
+      "excluded_target_missing": 131,
+      "excluded_target_out_of_split": 24,
+      "excluded_window_out_of_bounds": 0,
+      "excluded_window_missing_values": 0,
+      "missing_values_inside_eligible_windows": 19382,
+      "target_observed": true,
+      "target_within_split": true
+    },
+    "test": {
+      "issue_start": "2024-01-01T00:00:00+00:00",
+      "issue_end": "2025-12-31T23:00:00+00:00",
+      "eligible_issue_times": 17515,
+      "excluded_target_missing": 5,
+      "excluded_target_out_of_split": 24,
+      "excluded_window_out_of_bounds": 0,
+      "excluded_window_missing_values": 0,
+      "missing_values_inside_eligible_windows": 840,
+      "target_observed": true,
+      "target_within_split": true
+    }
+  },
+  "boundary_audit": {
+    "eligible_issue_times_do_not_overlap": true,
+    "eligible_target_times_do_not_overlap": true,
+    "issue_target_pairs_do_not_overlap": true,
+    "issue_target_pair_overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "issue_time_overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "target_time_overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    }
+  }
+}

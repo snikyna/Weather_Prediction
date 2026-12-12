@@ -1,0 +1,30 @@
+{
+  "included_forecast_rows": 70040,
+  "included_unique_issue_target_pairs": 17510,
+  "models_scored": 4,
+  "strongest_baseline": "ridge",
+  "metrics": {
+    "persistence": {
+      "mae_c": 2.483912050256995,
+      "rmse_c": 3.230623475603333,
+      "mean_signed_error_c": 0.009326099371787555
+    },
+    "climatology": {
+      "mae_c": 3.2774352936231863,
+      "rmse_c": 4.177234247651532,
+      "mean_signed_error_c": -1.0864800200751086
+    },
+    "ridge": {
+      "mae_c": 2.3282814186452194,
+      "rmse_c": 2.965259665291852,
+      "mean_signed_error_c": -0.24078868468781067
+    },
+    "lstm": {
+      "mae_c": 2.2816555356080706,
+      "rmse_c": 2.9075032486065018,
+      "mean_signed_error_c": -0.11382584911152543
+    }
+  },
+  "lstm_absolute_mae_difference_vs_strongest_c": -0.046625883037148874,
+  "lstm_percentage_mae_difference_vs_strongest": -2.002587945931362
+}

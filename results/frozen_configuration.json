@@ -1,0 +1,106 @@
+{
+  "status": "frozen_before_test_scoring",
+  "seed": 2026,
+  "data_sha256": "65c4edfc79c663fbf0ae56f5868dd269343b2e1d9af13aa1d72aaccb0596ff85",
+  "split_cutoffs_by_issue_time_utc": {
+    "train": [
+      "2000-01-01",
+      "2021-12-31 23:00:00"
+    ],
+    "validation": [
+      "2022-01-01",
+      "2023-12-31 23:00:00"
+    ],
+    "test": [
+      "2024-01-01",
+      "2025-12-31 23:00:00"
+    ]
+  },
+  "sample_counts": {
+    "train": 192175,
+    "validation": 17312,
+    "test": 17510
+  },
+  "test_issue_times_sha256": "ac8718ef072e4a98a1be6dc619ddf9e9818a2d4e673999c88f3e4ac646267266",
+  "preprocessing": {
+    "training_target_median_c": 10.4,
+    "training_target_mean_c": 10.619087810589306,
+    "training_target_std_c": 8.28342556101108,
+    "missing_history": "time interpolation only within issue's causal 168-hour window; remaining values use training-target median",
+    "day_of_year": "non-leap dates mapped to canonical 1..365; February 29 retained as key 366"
+  },
+  "ridge": {
+    "lags_hours_before_issue": [
+      0,
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      72,
+      167
+    ],
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "validation_mae_by_alpha_c": {
+      "0.1": 2.2761660673793007,
+      "1.0": 2.276162629185616,
+      "10.0": 2.2761330636119848,
+      "100.0": 2.276056850604887
+    },
+    "selected_alpha_on_validation": 100.0,
+    "validation_mae_c": 2.276056850604887
+  },
+  "lstm": {
+    "hidden_size": 32,
+    "layers": 1,
+    "epochs_max": 12,
+    "learning_rate": 0.002,
+    "batch_size": 128,
+    "training_subsample_every_hours": 6,
+    "selected_epoch_on_validation": 12,
+    "validation_mae_c": 2.224444627761841,
+    "validation_mae_by_epoch_c": [
+      2.3221445083618164,
+      2.279315948486328,
+      2.281332015991211,
+      2.255420684814453,
+      2.3028018474578857,
+      2.2430906295776367,
+      2.246370553970337,
+      2.263667583465576,
+      2.2425272464752197,
+      2.238955497741699,
+      2.237344741821289,
+      2.224444627761841
+    ],
+    "train_samples": 32029,
+    "validation_samples": 2885
+  },
+  "strongest_baseline_selected_on_validation": "ridge",
+  "bootstrap": {
+    "selection_data": "validation absolute persistence errors only",
+    "rule": "first of three consecutive hourly autocorrelations below 0.10 in absolute value, rounded up to 24-hour blocks; minimum 24h, maximum 336h",
+    "selected_block_hours": 48,
+    "acf_at_selected_lag_and_next_two": [
+      0.11151557912191948,
+      0.10965459991995978,
+      0.10460206702835878
+    ],
+    "replicates": 2000,
+    "seed": 2026
+  },
+  "runtime": {
+    "python": "3.12.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit_learn": "1.5.0",
+    "torch": "2.9.0",
+    "matplotlib": "3.9.0"
+  }
+}

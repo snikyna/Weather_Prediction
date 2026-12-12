@@ -1,5 +1,5 @@
 import csv
-import tempfile
+import shutil
 import unittest
 from datetime import timedelta
 from pathlib import Path
@@ -24,14 +24,15 @@ class ForecastDatasetTests(unittest.TestCase):
             "timestamp_utc": timestamps.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "temperature_c": temperatures,
         })
-        self.temp_dir = tempfile.TemporaryDirectory()
-        self.input_path = Path(self.temp_dir.name) / "weather.csv"
+        self.temp_dir = Path("src/.test_forecast_dataset")
+        self.temp_dir.mkdir(parents=True, exist_ok=True)
+        self.input_path = self.temp_dir / "weather.csv"
         frame.to_csv(self.input_path, index=False)
-        self.output_dir = Path(self.temp_dir.name) / "forecast"
+        self.output_dir = self.temp_dir / "forecast"
         self.report = build(self.input_path, self.output_dir)
 
     def tearDown(self):
-        self.temp_dir.cleanup()
+        shutil.rmtree(self.temp_dir)
 
     def test_offset_window_and_timezone(self):
         self.assertEqual(self.report["offset_hours"], OFFSET_HOURS)
@@ -81,6 +82,9 @@ class ForecastDatasetTests(unittest.TestCase):
         self.assertIn("missing_values_inside_eligible_windows", split)
         self.assertGreaterEqual(split["missing_values_inside_eligible_windows"], 0)
         self.assertEqual(split["excluded_window_missing_values"], 0)
+        self.assertEqual(split["excluded_issue_missing"], 1)
+        rows = pd.read_csv(self.output_dir / "validation_issue_times.csv")
+        self.assertNotIn("2022-01-02T08:00:00+00:00", rows["issue_time"].tolist())
 
 
 if __name__ == "__main__":

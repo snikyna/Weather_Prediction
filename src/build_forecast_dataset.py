@@ -43,6 +43,7 @@ def build(input_path: Path, output_dir: Path) -> dict:
     frame = frame.groupby(level=0, sort=True).agg("mean")
     frame = frame[["temperature_c"]]
     full_index = pd.date_range(frame.index.min(), frame.index.max(), freq="h", tz="UTC")
+    missing_timeline_slots = int(full_index.size - len(frame))
     frame = frame.reindex(full_index)
     temperature = frame["temperature_c"]
 
@@ -56,6 +57,7 @@ def build(input_path: Path, output_dir: Path) -> dict:
         issue_times = full_index[(full_index >= split_start) & (full_index <= split_end)]
         eligible = []
         excluded_target_missing = 0
+        excluded_issue_missing = 0
         excluded_target_out_of_split = 0
         excluded_window_out_of_bounds = 0
         window_missing_count = 0
@@ -64,6 +66,9 @@ def build(input_path: Path, output_dir: Path) -> dict:
             target_time = issue + pd.Timedelta(hours=OFFSET_HOURS)
             if target_time > split_end or target_time < split_start:
                 excluded_target_out_of_split += 1
+                continue
+            if pd.isna(temperature.loc[issue]):
+                excluded_issue_missing += 1
                 continue
             if target_time not in temperature.index or pd.isna(temperature.loc[target_time]):
                 excluded_target_missing += 1
@@ -92,6 +97,7 @@ def build(input_path: Path, output_dir: Path) -> dict:
             "issue_end": issue_times.max().isoformat(),
             "eligible_issue_times": len(eligible),
             "eligible_examples": len(eligible),
+            "excluded_issue_missing": excluded_issue_missing,
             "excluded_target_missing": excluded_target_missing,
             "excluded_missing_target": excluded_target_missing,
             "excluded_target_out_of_split": excluded_target_out_of_split,
@@ -132,6 +138,8 @@ def build(input_path: Path, output_dir: Path) -> dict:
         "inclusive_window_length": True,
         "duplicate_timestamps_resolved_by_temperature_mean": duplicate_timestamps,
         "missing_input_values": missing_input_values,
+        "missing_timeline_slots": missing_timeline_slots,
+        "missing_temperature_slots_after_timeline_alignment": int(temperature.isna().sum()),
         "missing_input_policy": "allowed and retained; never silently excluded",
         "missing_target_policy": "missing targets exclude the example",
         "training_only_imputation_plan": {

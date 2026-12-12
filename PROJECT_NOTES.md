@@ -1,56 +1,72 @@
 # Project notes
 
-## Phase 1 — experiment definition
+## Phases 1–3 — definition, data, and forecast examples
 
-- Repository inspection found only `README.md` containing the project title.
-  No model/code, dependency manifests, data, or run instructions are present.
-- Defined the proposed Berlin single-location, UTC-hourly, 24-hour-ahead
-  temperature experiment in `EXPERIMENT_SPEC.md`.
-- Station choice and split cutoffs remain pending data-source availability and
-  coverage; the cutoffs must be recorded before tuning. No data was acquired
-  and no code or model was implemented.
+- The experiment uses DWD Berlin-Tempelhof station **00433**, selected after
+  checking the official station metadata and hourly archive coverage.
+- Raw DWD inputs, source URLs, checksums, and acquisition/audit details are
+  documented under `data/`.
+- The forecast contract is UTC hourly issue time `t`, exact target `t + 24h`,
+  and a causal 168-hour input window ending at `t`.
+- Final chronological issue-time splits were fixed before modeling:
+  train 2000–2021, validation 2022–2023, and test 2024–2025. Both issue and
+  target must belong to the same period.
+- An eligible issue requires observed temperature at both issue and target.
+  Missing values elsewhere in the history are retained and imputed within the
+  causal window only; the fallback median is fit from training targets only.
+- Current dataset audit counts:
+  - Train: **192,175** examples; 329 missing issue observations, 169 missing
+    targets, 24 targets beyond the split, 167 initial windows out of bounds;
+    41,192 missing values inside retained histories.
+  - Validation: **17,312** examples; 131 missing issue observations, 53
+    missing targets, 24 targets beyond the split; 16,937 missing values inside
+    retained histories.
+  - Test: **17,510** examples; 5 missing issue observations, 5 missing targets,
+    24 targets beyond the split; 829 missing values inside retained histories.
+- The test issues in `data/forecast_examples/test_issue_times.csv` have no
+  overlap with the other split's issue/target pairs. The builder checks the
+  exact 24-hour offset, full hourly window, and split boundaries.
 
-## Phase 2 — station acquisition and coverage audit
+## Phases 4–6 — modeling, final evaluation, and thesis evidence
 
-- Selected Berlin-Tempelhof station **00433** as the candidate, not yet as an
-  established suitable station.
-- Acquired the exact DWD historical hourly temperature and moisture archives
-  under `data/raw/`, plus station-description files and SHA-256 checksums.
-- Built a reproducible parser/audit in `src/data_acquire.py`.
-- The hypothesis splits are 2000-2021 training, 2022-2023 validation, and
-  2024-2025 test. They remain provisional until `data/audit.json` demonstrates
-  continuous enough coverage and usable metadata/quality evidence.
-- No model, baseline, preprocessing fit, or test evaluation was implemented.
+- Implemented in `src/run_experiment.py`: persistence, training-only
+  hour-of-day × canonical day-of-year climatology, standardized Ridge, and a
+  from-scratch one-layer, 32-unit LSTM.
+- Ridge alpha (grid 0.1, 1, 10, 100) and LSTM epoch (maximum 12) are selected
+  using validation only. The strongest comparator is selected among
+  persistence, climatology, and Ridge on the same six-hour validation sample
+  used for LSTM epoch selection.
+- Model and preprocessing decisions are written to
+  `results/frozen_configuration.json` **before** test targets are scored.
+  Test inputs remain causal; test target values are used only for final
+  evaluation. All four models produce predictions on the same test timestamps.
+- The final test has **17,510** common forecasts. Test MAE / RMSE / bias (°C):
+  persistence **2.484 / 3.231 / +0.009**; climatology **3.277 / 4.177 /
+  −1.086**; Ridge **2.328 / 2.965 / −0.241**; LSTM **2.282 / 2.908 /
+  −0.114**.
+- Paired 48-hour moving-block bootstrap (2,000 replicates, seed 2026):
+  LSTM − persistence MAE **−0.202°C** (95% CI **[−0.259, −0.143]**);
+  LSTM − validation-selected Ridge **−0.047°C** (95% CI
+  **[−0.069, −0.023]**). Both intervals favor the LSTM.
+- Every season has at least 4,320 cases and every UTC-hour group at least 726;
+  full MAE/RMSE/bias breakdowns are in `results/metrics.json`.
+- `THESIS_REPORT.md` records the interpretation, choices, uncertainty, and
+  limitations. `results/forecast_results.csv`, `results/results_table.csv`,
+  and `results/forecast_vs_observed.png` contain the case-level evidence,
+  summary table, and plot.
+- An independent code-review pass found no significant leakage or
+  reproducibility issues.
 
-## Phase 3 — forecast dataset construction
-
-- Built UTC leakage-safe forecast examples with a `t -> t + 24h` target and
-  a 168-hour causal input window from `t - 167h` through `t`, inclusive.
-- Assignments are by issue time, and each eligible example requires both issue
-  and target timestamps to fall in the same split.  A target that is missing
-  excludes the example; missing input temperatures remain in the timeline,
-  are retained in eligible windows, and are counted but never imputed by the
-  builder.
-- Imputation is deferred.  The planned procedure is window-local linear
-  interpolation within causal 168-hour windows, followed only if needed by a
-  median fitted exclusively from observed training-split temperatures.
-- Per-split issue/target CSVs and `data/forecast_examples/dataset_audit.json`
-  report the result.  No baselines or modeling are implemented.
-- Counts:
-  - Train (2000-2021): **192344 eligible examples**, 329 missing targets,
-    24 targets outside the split, 47726 missing input values in eligible
-    windows, and 167 windows shorter than 168 at the timeline start.
-  - Validation (2022-2023): **17365 eligible examples**, 131 missing targets,
-    24 targets outside the split, and 19382 missing input values in eligible
-    windows.
-  - Test (2024-2025): **17515 eligible examples**, 5 missing targets,
-    24 targets outside the split, and 840 missing input values in eligible
-    windows.
-- Split audit: no eligible issue-time, target-time, or issue/target-pair
-  overlap across train, validation, and test.
-- Reproduce with:
+## Reproduction
 
 ```sh
-PYTHONPATH=src python3 -m unittest -v src/test_forecast_dataset.py
+python3 -m pip install -r requirements.txt
+python3 src/data_acquire.py --skip-download
 python3 src/build_forecast_dataset.py
+PYTHONPATH=src python3 -m unittest -v src/test_forecast_dataset.py src/test_run_experiment.py
+python3 src/run_experiment.py
 ```
+
+The full run records Python and dependency versions, the input data hash,
+split/count metadata, seeds, and validation-selected settings in
+`results/frozen_configuration.json` and `results/metrics.json`.
